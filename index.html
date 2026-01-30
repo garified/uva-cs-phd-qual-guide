@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UVA CS PhD Qualifying Exam - Complete Guide</title>
+<style>
+  :root {
+    --uva-blue: #232D4B;
+    --uva-orange: #E57200;
+    --uva-light: #F1F1F1;
+    --uva-gray: #666;
+    --uva-border: #ddd;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.7;
+    color: #333;
+    background: #fafafa;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+  header {
+    background: var(--uva-blue);
+    color: white;
+    padding: 30px 40px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+  }
+  header h1 { font-size: 1.8em; margin-bottom: 5px; }
+  header .subtitle { color: #ccc; font-size: 0.95em; }
+  header .date { color: var(--uva-orange); font-size: 0.85em; margin-top: 10px; }
+
+  nav {
+    background: white;
+    border: 1px solid var(--uva-border);
+    border-radius: 8px;
+    padding: 20px 30px;
+    margin-bottom: 30px;
+  }
+  nav h2 { font-size: 1.1em; color: var(--uva-blue); margin-bottom: 10px; }
+  nav ol { padding-left: 20px; }
+  nav li { margin-bottom: 5px; }
+  nav a { color: var(--uva-blue); text-decoration: none; }
+  nav a:hover { color: var(--uva-orange); }
+
+  section {
+    background: white;
+    border: 1px solid var(--uva-border);
+    border-radius: 8px;
+    padding: 25px 30px;
+    margin-bottom: 20px;
+  }
+  h2 {
+    color: var(--uva-blue);
+    font-size: 1.4em;
+    border-bottom: 3px solid var(--uva-orange);
+    padding-bottom: 8px;
+    margin-bottom: 15px;
+  }
+  h3 {
+    color: var(--uva-blue);
+    font-size: 1.1em;
+    margin-top: 18px;
+    margin-bottom: 8px;
+  }
+  h4 {
+    color: #444;
+    font-size: 1em;
+    margin-top: 12px;
+    margin-bottom: 6px;
+  }
+
+  .ref {
+    display: inline-block;
+    background: #eef3ff;
+    color: var(--uva-blue);
+    font-size: 0.78em;
+    padding: 1px 7px;
+    border-radius: 4px;
+    text-decoration: none;
+    border: 1px solid #c5d4f0;
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+  .ref:hover {
+    background: var(--uva-orange);
+    color: white;
+    border-color: var(--uva-orange);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 0.93em;
+  }
+  th {
+    background: var(--uva-blue);
+    color: white;
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 600;
+  }
+  td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--uva-border);
+  }
+  tr:nth-child(even) td { background: #f8f9fc; }
+
+  ul, ol { padding-left: 22px; margin: 8px 0; }
+  li { margin-bottom: 5px; }
+
+  .highlight {
+    background: #fff8ee;
+    border-left: 4px solid var(--uva-orange);
+    padding: 12px 18px;
+    margin: 12px 0;
+    border-radius: 0 6px 6px 0;
+  }
+  .highlight strong { color: var(--uva-blue); }
+
+  .warning {
+    background: #fff0f0;
+    border-left: 4px solid #d32f2f;
+    padding: 12px 18px;
+    margin: 12px 0;
+    border-radius: 0 6px 6px 0;
+  }
+
+  .phase-box {
+    border: 2px solid var(--uva-blue);
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin: 15px 0;
+    background: #f8faff;
+  }
+  .phase-box h3 {
+    margin-top: 0;
+    color: white;
+    background: var(--uva-blue);
+    display: inline-block;
+    padding: 3px 14px;
+    border-radius: 4px;
+    font-size: 1em;
+  }
+
+  .timeline-item {
+    display: flex;
+    margin-bottom: 10px;
+    align-items: flex-start;
+  }
+  .timeline-sem {
+    min-width: 130px;
+    font-weight: 700;
+    color: var(--uva-blue);
+    font-size: 0.9em;
+    padding-top: 2px;
+  }
+  .timeline-desc {
+    flex: 1;
+    padding-left: 15px;
+    border-left: 3px solid var(--uva-orange);
+  }
+
+  .flowchart {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0;
+    font-size: 0.88em;
+  }
+  .flow-step {
+    background: var(--uva-blue);
+    color: white;
+    padding: 8px 14px;
+    border-radius: 6px;
+    text-align: center;
+    max-width: 160px;
+  }
+  .flow-step.green {
+    background: #2e7d32;
+  }
+  .flow-arrow {
+    font-size: 1.5em;
+    color: var(--uva-orange);
+    font-weight: bold;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--uva-gray);
+    font-size: 0.82em;
+    padding: 20px;
+    margin-top: 30px;
+    border-top: 1px solid var(--uva-border);
+  }
+  footer a { color: var(--uva-blue); }
+
+  @media (max-width: 600px) {
+    body { padding: 10px; }
+    header { padding: 20px; }
+    section { padding: 15px; }
+    .timeline-item { flex-direction: column; }
+    .timeline-sem { min-width: auto; margin-bottom: 4px; }
+    .timeline-desc { border-left: none; padding-left: 0; }
+    .flowchart { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>UVA CS PhD Qualifying Exam</h1>
+  <div class="subtitle">Complete Guide &mdash; Process, Requirements, Timeline &amp; Details</div>
+  <div class="date">Based on the Official CS Graduate Student Handbook, Revision: Spring 2025 (Last update: May 9, 2025)</div>
+</header>
+
+<nav>
+  <h2>Table of Contents</h2>
+  <ol>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#committee">Qualifying Exam Committee</a></li>
+    <li><a href="#breadth">Breadth Requirement (Coursework)</a></li>
+    <li><a href="#depth">Depth Requirement (Research)</a>
+      <ol>
+        <li><a href="#phase1">Phase 1: Proposal</a></li>
+        <li><a href="#phase2">Phase 2: Presentation &amp; Defense</a></li>
+      </ol>
+    </li>
+    <li><a href="#outcomes">Qualifying Exam Outcomes</a></li>
+    <li><a href="#timeline">Expected Timeline</a></li>
+    <li><a href="#coursework">PhD Coursework &amp; Credit Requirements</a></li>
+    <li><a href="#after-quals">After the Quals: Proposal, Dissertation &amp; Defense</a></li>
+    <li><a href="#contacts">Key Contacts</a></li>
+    <li><a href="#sources">Sources &amp; References</a></li>
+  </ol>
+</nav>
+
+<!-- ============ SECTION 1: OVERVIEW ============ -->
+<section id="overview">
+  <h2>1. Overview</h2>
+  <p>
+    The <strong>qualifying examination (quals)</strong> is designed to evaluate a student's ability to pursue and
+    successfully complete graduate-level research.
+    <a class="ref" href="uvacs_gradhandbook_spring2025.pdf#page=13" target="_blank">Handbook p.13, &sect;3.6</a>
+  </p>
+
+  <p>The qualifying examination consists of <strong>two parts</strong>:</p>
+  <ul>
+    <li><strong>Breadth</strong> &mdash; ensures broad, graduate-level knowledge across several major areas of CS (coursework-based)</li>
+    <li><strong>Depth</strong> &mdash; focuses on the student's ability to pursue high-quality independent research and communicate effectively (research-based, two phases)</li>
+  </ul>
+  <a class="ref" href="uvacs_gradhandbook_spring2025.pdf#page=14" target="_blank">Handbook p.14, lines 267&ndash;273</a>
+
+  <div class="highlight">
+    <strong>Terminology:</strong> A person advances from <em>PhD student</em> to <em>PhD candidate</em> after completing all coursework and passing the Ph.D. Qualification Examination.
+    <a class="ref" href="uvacs_gradhandbook_spring2025.pdf#page=9" target="_blank">Handbook p.9, lines 116&ndash;119</a>
+  </div>
+
+  <h3>Quals Process Flowchart</h3>
+  <div class="flowchart">
+    <div class="flow-step">Satisfy Breadth Requirements</div>
+    <div class="flow-arrow">&rarr;</div>
+    <div class="flow-step">Form Qual Exam Committee</div>
+    <div class="flow-arrow">&rarr;</div>
+    <div class="flow-step">Phase 1: Proposal + Oral</div>
+    <div class="flow-arrow">&rarr;</div>
+    <div class="flow-step">Committee Approval</div>
+    <div class="flow-arrow">&rarr;</div>
+    <div class="flow-step">Depth Research (~1 semester)</div>
+    <div class="flow-arrow">&rarr;</div>
+    <div class="flow-step">Phase 2: Report + Presentation</div>
+    <div class="flow-arrow">&rarr;</div>
+    <div class="flow-step green">Pass Qual Exam</div>
+  </div>
+  <p style="font-size:0.85em; color:#666; text-align:center;">
+    See Figure 1 in the handbook for the official diagram.
+    <a class="ref" href="uvacs_gradhandbook_spring2025.pdf#page=14" target="_blank">Handbook p.14, Figure 1</a>
+  </p>
+</section>
+
+<!-- ============ SECTION 2: COMMITTEE ============ -->
+<section id="committee">
+  <h2>2. Qualifying Exam Committee</h2>
+  <a class="ref" href="uvacs_gradhandbook_spring2025.pdf#page=14" target="_blank">Handbook p.14, &sect;3.6.1</a>
+
+  <table>
+    <tr><th>Requirement</th><th>Detail</th></tr>
+    <tr><td>Minimum size</td><td><strong>3 CS faculty members</strong></td></tr>
+    <tr><td>Composition</td><td>Student's advisor(s) + 2 additional CS faculty</td></tr>
+    <tr><td>CS faculty definition</td><td>Primary or secondary appointments in CS. <strong>Courtesy appointments do NOT count.</strong></td></tr>
+    <tr><td>Chair</td><td>Must be explicitly designated. <strong>Advisor(s) may NOT serve as chair.</strong></td></tr>
+    <tr><td>Scheduling</td><td>Committee formed and exam scheduled <strong>at least 2 weeks</strong> before the exam</td></tr>
+    <tr><td>Paperwork</td><td>Submit Committee Form to Graduate Program Coordinator</td></tr>
+  </table>
+</section>
+
+<!-- ============ SECTION 3: BREADTH ============ -->
+<section id="breadth">
+  <h2>3. Breadth Requirement (Coursework)</h2>
+  <a class="ref" href="uvacs_gradhandbook_spring2025.pdf#page=15" target="_blank">Handbook p.15, &sect;3.6.2</a>
+
+  <p>
+    To satisfy the breadth requirement, a <strong>minimum of one course in any four of six topical areas</strong> must be taken.
+    No grade lower than <strong>B</strong> is accepted toward PhD requirements.
+  </p>
+
+  <h3>The Six Breadth Areas</h3>
+  <table>
+    <tr><th>#</th><th>Area</th></tr>
+    <tr><td>1</td><td>Cyber Physical Systems, IoT, Embedded Systems</td></tr>
+    <tr><td>2</td><td>Machine Learning, NLP, Information Retrieval, Data Mining</td></tr>
+    <tr><td>3</td><td>Security, Privacy, Cryptography</td></tr>
+    <tr><td>4</td><td>Theory and Algorithms</td></tr>
+    <tr><td>5</td><td>Computer Systems</td></tr>
+    <tr><td>6</td><td>Software Engineering</td></tr>
+  </table>
+
+  <div class="highlight">
+    <strong>Where to find course lists:</strong> The list of courses allowed in each area is in the
+    <a href="https://records.ureg.virginia.edu/preview_program.php?catoid=68&poid=10569" target="_blank">CS PhD Graduate Record page</a>
+    (updated annually) and a department-maintained Google Doc (updated throughout each year).
+    <a class="ref" href="uvacs_gradhandbook_spring2025.pdf#page=15" target="_blank">Handbook p.15, lines 294&ndash;297</a>
+  </div>
+
+  <h3>Transfer Credit &amp; Breadth</h3>
+  <p>
+    Whether a transfer course counts toward the breadth requirement is determined by the PGPD.
+    Student must provide the syllabus of the original coursework.
+    <a class="ref" href="uvacs_gradhandbook_spring2025.pdf#page=10" target="_blank">Handbook p.10, &sect;3.3, lines 146&ndash;150</a>
+  </p>
+</section>
+
+<!-- ============ SECTION 4: DEPTH ============ -->
+<section id="depth">
+  <h2>4. Depth Requirement (Research)</h2>
+  <a class="ref" href="uvacs_gradhandbook_spring2025.pdf#page=15" target="_blank">Handbook p.15, &sect;3.6.3</a>
+
+  <p>The depth component proceeds in <strong>two phases</strong>:</p>
+
+  <!-- PHASE 1 -->
+  <div class="phase-box" id="phase1">
+    <h3>Phase 1: Proposal</h3>
+    <a class="ref" href="uvacs_gradhandbook_spring2025.pdf#page=15" target="_blank">Handbook p.15&ndash;17, &sect;3.6.3.1</a>
+
+    <h4>Written Proposal Document</h4>
+    <a class="ref" href="uvacs_gradhandbook_spring2025.pdf#page=16" target="_blank">Handbook p.16, &sect;3.6.3.1.1</a>
+    <p>The proposal must contain:</p>
+    <table>
+      <tr><th>Section</th><th>Description</th></tr>
+      <tr><td><strong>Abstract</strong></td><td>Executive summary, max 1/2 page</td></tr>
+      <tr><td><strong>Motivation</strong></td><td>What is the problem and why is it important?</td></tr>
+      <tr><td><strong>Hypothesis</strong></td><td>What is the hypothesis of the proposed research?</td></tr>
+      <tr><td><strong>Contributions</strong></td><td>Main ideas, why they matter, novelty</td></tr>
+      <tr><td><strong>Related Work</strong></td><td>Relevant prior work and state-of-the-art</td></tr>
+      <tr><td><strong>Detailed Research Plan</strong></td><td>Specific goals/milestones, implementation details, evaluation metrics</td></tr>
+      <tr><td><strong>Summary &amp; Future Work</strong></td><td>Summary of above + potential future work</td></tr>
+    </table>
+
+    <h4>Reading List (Appendix)</h4>
+    <a class="ref" href="uvacs_gradhandbook_spring2025.pdf#page=16" target="_blank">Handbook p.16, lines 358&ndash;368</a>
+    <ul>
+      <li><strong>Focus papers:</strong> 2&ndash;3 state-of-the-art papers. Student must know these <em>in detail</em>.</li>
+      <li><strong>Background readings:</strong> Textbook and/or 1&ndash;2 book chapters or survey papers. Student must have <em>firm command</em> of the material.</li>
+    </ul>
+
+    <div class="warning">
+      <strong>Critical Rules for the Proposal:</strong>
+      <ul>
+        <li>Must have <strong>only one author</strong> (the student).</li>
+        <li>Must <strong>NOT</strong> be a previously submitted/published paper, or an existing paper reformatted with minor edits.</li>
+        <li>May build on prior work if it represents a <strong>meaningful extension</strong> to be undertaken solely by the student.</li>
+        <li>Must <strong>disclose all related papers</strong> (published, under review, or preprints).</li>
+      </ul>
+      <a class="ref" href="uvacs_gradhandbook_spring2025.pdf#page=15" target="_blank">Handbook p.15, lines 314&ndash;323</a>
+    </div>
+
+    <h4>Oral Presentation (Phase 1)</h4>
+    <ul>
+      <li>Schedule a meeting with your qual evaluation committee</li>
+      <li><strong>NOT open to the public</strong></li>
+      <li>~20-minute presentation about the proposed work</li>
+      <li>Followed by committee Q&amp;A on proposed work <em>and</em> the reading list</li>
+      <li>Inform Department Coordinator <strong>at least 1 week</strong> before</li>
+    </ul>
+    <a class="ref" href="uvacs_gradhandbook_spring2025.pdf#page=15" target="_blank">Handbook p.15, lines 324&ndash;330</a>
+
+    <h4>Phase 1 Outcomes</h4>
+    <a class="ref" href="uvacs_gradhandbook_spring2025.pdf#page=17" target="_blank">Handbook p.17, &sect;3.6.3.1.2</a>
+    <ol>
+      <li><strong>Proceed to Phase 2</strong> &mdash; committee may request amendments, changes to reading list, set deadlines, indicate weaknesses to address.</li>
+      <li><strong>Do not proceed</strong> &mdash; student must re-attempt the proposal.</li>
+    </ol>
+  </div>
+
+  <!-- PHASE 2 -->
+  <div class="phase-box" id="phase2">
+    <h3>Phase 2: Presentation &amp; Defense</h3>
+    <a class="ref" href="uvacs_gradhandbook_spring2025.pdf#page=17" target="_blank">Handbook p.17, &sect;3.6.3.2</a>
+
+    <div class="highlight">
+      <strong>Prerequisite:</strong> The Graduate Coordinator must <strong>certify that the breadth requirement is fulfilled</strong>
+      before Phase 2 can be scheduled.
+      <a class="ref" href="uvacs_gradhandbook_spring2025.pdf#page=17" target="_blank">Handbook p.17, lines 380&ndash;381</a>
+    </div>
+
+    <h4>Written Report</h4>
+    <a class="ref" href="uvacs_gradhandbook_spring2025.pdf#page=17" target="_blank">Handbook p.17, &sect;3.6.3.2.1</a>
+    <ul>
+      <li>Prepare a written report based on the research project</li>
+      <li>Email to all committee members <strong>at least 7 days</strong> before the qualifying exam</li>
+    </ul>
+
+    <h4>Oral Presentation (Phase 2)</h4>
+    <a class="ref" href="uvacs_gradhandbook_spring2025.pdf#page=17" target="_blank">Handbook p.17, &sect;3.6.3.2.2</a>
+    <ul>
+      <li><strong>Open to the public</strong></li>
+      <li>Graduate Student Coordinator publicly announces time, date, place, committee, and abstract <strong>at least 2 weeks</strong> before</li>
+      <li><strong>2 hours</strong> allocated total</li>
+      <li>~30-minute project overview, followed by Q&amp;A</li>
+      <li>Committee asks about the research project AND reading list material</li>
+      <li>Presentation must use <strong>numbered slides</strong></li>
+      <li>Send presentation to committee <strong>no later than the day before</strong></li>
+    </ul>
+
+    <h4>What You Should Be Prepared For</h4>
+    <a class="ref" href="uvacs_gradhandbook_spring2025.pdf#page=17" target="_blank">Handbook p.17&ndash;18, lines 395&ndash;404</a>
+    <ul>
+      <li>Explain the main idea, conclusions, and relevance of <strong>any paper</strong> in your report's bibliography</li>
+      <li><strong>Higher standard</strong> for reading list papers &mdash; be prepared for in-depth questioning</li>
+      <li>Be ready to answer about your <strong>depth area in general</strong> and your research project in particular</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ SECTION 5: OUTCOMES ============ -->
+<section id="outcomes">
+  <h2>5. Qualifying Exam Outcomes</h2>
+  <a class="ref" href="uvacs_gradhandbook_spring2025.pdf#page=18" target="_blank">Handbook p.18, &sect;3.6.4</a>
+
+  <p>After reviewing the final project report and oral presentation, the examination committee determines whether the student has <strong>passed</strong> the depth portion.</p>
+
+  <ul>
+    <li><strong>Pass:</strong> Student has passed the qualifying exam and advances to PhD candidate status.</li>
+    <li><strong>Not acceptable:</strong> Committee may permit a <strong>second attempt</strong>, which must be re-taken <strong>within 60 days</strong> (excluding holidays/university closures).</li>
+  </ul>
+
+  <div class="warning">
+    <strong>A maximum of two attempts is permitted.</strong>
+    <a class="ref" href="uvacs_gradhandbook_spring2025.pdf#page=18" target="_blank">Handbook p.18, line 411</a>
+  </div>
+
+  <div class="highlight">
+    <strong>Exemption:</strong> Students who passed their qualifying exams in Computer Science or Computer Engineering at a previous institution may petition the Graduate Program Committee for an exemption (depth portion only, not breadth).
+    <a class="ref" href="uvacs_gradhandbook_spring2025.pdf#page=14" target="_blank">Handbook p.14, lines 274&ndash;277</a>
+  </div>
+</section>
+
+<!-- ============ SECTION 6: TIMELINE ============ -->
+<section id="timeline">
+  <h2>6. Expected Timeline</h2>
+
+  <h3>Quals-Specific Deadlines</h3>
+  <a class="ref" href="uvacs_gradhandbook_spring2025.pdf#page=14" target="_blank">Handbook p.14, lines 278&ndash;281</a>
+  <div class="highlight">
+    <ul>
+      <li>By end of <strong>4th semester</strong> (since starting with PhD advisor): complete <strong>Phase 1 (qualification proposal)</strong></li>
+      <li>Within <strong>6 months</strong> after Phase 1: complete <strong>Phase 2 (qualification defense)</strong></li>
+    </ul>
+  </div>
+
+  <h3>Typical PhD Timeline (entering without Master's)</h3>
+  <a class="ref" href="uvacs_gradhandbook_spring2025.pdf#page=21" target="_blank">Handbook p.21&ndash;22, &sect;3.11</a>
+
+  <div class="timeline-item">
+    <div class="timeline-sem">1st Semester (Fall)</div>
+    <div class="timeline-desc">
+      Graded graduate-level courses, CS 6190 (Perspectives), CS 8999 with <strong>Rotation 1</strong> advisor.
+      <a class="ref" href="uvacs_gradhandbook_spring2025.pdf#page=21" target="_blank">p.21</a>
+    </div>
+  </div>
+  <div class="timeline-item">
+    <div class="timeline-sem">2nd Semester (Spring)</div>
+    <div class="timeline-desc">
+      Graded graduate-level courses, CS 8999 with <strong>Rotation 2</strong> advisor. <strong>Match with a research advisor.</strong>
+      <a class="ref" href="uvacs_gradhandbook_spring2025.pdf#page=21" target="_blank">p.21</a>
+    </div>
+  </div>
+  <div class="timeline-item">
+    <div class="timeline-sem">3rd Semester</div>
+    <div class="timeline-desc">
+      Remaining coursework. <strong>Form qualifying examination committee.</strong> Work with research advisor (CS 8999). Half-time TA + CS 8897.
+      <a class="ref" href="uvacs_gradhandbook_spring2025.pdf#page=22" target="_blank">p.22</a>
+    </div>
+  </div>
+  <div class="timeline-item">
+    <div class="timeline-sem">4th Semester</div>
+    <div class="timeline-desc">
+      Half-time TA + CS 8897. Continue CS 8999. <strong>Take Qualifying Examination</strong> (depth requirement + certify breadth requirement).
+      <a class="ref" href="uvacs_gradhandbook_spring2025.pdf#page=22" target="_blank">p.22</a>
+    </div>
+  </div>
+  <div class="timeline-item">
+    <div class="timeline-sem">5th Semester+</div>
+    <div class="timeline-desc">
+      If quals passed: CS 9999. Prepare &amp; defend Dissertation Proposal. Execute dissertation research. Write dissertation. Pass oral defense. Submit to LIBRA.
+      <a class="ref" href="uvacs_gradhandbook_spring2025.pdf#page=22" target="_blank">p.22</a>
+    </div>
+  </div>
+
+  <h3>If Entering with a Master's Degree</h3>
+  <a class="ref" href="uvacs_gradhandbook_spring2025.pdf#page=22" target="_blank">Handbook p.22, lines 554&ndash;579</a>
+  <ul>
+    <li>SEAS applies 24 bulk transfer credits for a Master's in a computing field</li>
+    <li>Must take at least <strong>6 additional credits</strong> of graded, graduate-level CS coursework at UVA (grade B minimum)</li>
+    <li>Verify that Master's courses satisfy the breadth requirement (consult PGPD)</li>
+    <li>May petition to <strong>waive depth portion</strong> (not breadth) if quals passed at a previous institution &mdash; present documentation (e.g., letter from previous institution)</li>
+  </ul>
+</section>
+
+<!-- ============ SECTION 7: COURSEWORK ============ -->
+<section id="coursework">
+  <h2>7. PhD Coursework &amp; Credit Requirements</h2>
+
+  <h3>Total: 72 Graduate Credits</h3>
+  <table>
+    <tr><th>Component</th><th>Credits</th><th>Details</th></tr>
+    <tr><td>CS 6190 Perspectives</td><td>3</td><td>Required in 1st semester; coordinated with First-Year Rotation</td></tr>
+    <tr><td>Breadth electives</td><td>12</td><td>Graded graduate-level courses across any 4 of 6 focal areas</td></tr>
+    <tr><td>CS electives / approved grad courses</td><td>12</td><td>Graded graduate-level CS electives</td></tr>
+    <tr><td>CS 8897/9897 (GTA)</td><td>12</td><td>Graduate Teaching Instruction (typically Years 2&ndash;3)</td></tr>
+    <tr><td>CS 8999/9999 (Research)</td><td>33</td><td>8999 before quals, 9999 after quals</td></tr>
+    <tr><td><strong>Total</strong></td><td><strong>72</strong></td><td></td></tr>
+  </table>
+
+  <div class="highlight">
+    <strong>Grade requirements:</strong> No grade lower than <strong>B</strong> accepted. Minimum 3.0 GPA. Max 3 credits of independent study.
+  </div>
+
+  <h3>Stipend Increases</h3>
+  <a class="ref" href="uvacs_gradhandbook_spring2025.pdf#page=23" target="_blank">Handbook p.23, lines 593&ndash;594</a>
+  <p>
+    Stipends <strong>increase</strong> after successful completion of the PhD qualifying examination,
+    and again after successful completion of the PhD proposal presentation.
+  </p>
+</section>
+
+<!-- ============ SECTION 8: AFTER QUALS ============ -->
+<section id="after-quals">
+  <h2>8. After the Quals: Proposal, Dissertation &amp; Defense</h2>
+
+  <h3>PhD Doctoral Committee</h3>
+  <a class="ref" href="uvacs_gradhandbook_spring2025.pdf#page=18" target="_blank">Handbook p.18, &sect;3.7</a>
+  <p>Formed <em>after</em> the qualifying exam. Minimum <strong>5 faculty members</strong>:</p>
+  <ul>
+    <li>At least 3 CS faculty (primary or secondary appointments)</li>
+    <li>At least 1 UVA faculty from <em>outside</em> CS</li>
+    <li>At least 1 expert in the research area (recommend external to UVA)</li>
+  </ul>
+
+  <h3>PhD Proposal</h3>
+  <a class="ref" href="uvacs_gradhandbook_spring2025.pdf#page=18" target="_blank">Handbook p.18&ndash;20, &sect;3.8</a>
+  <ul>
+    <li><strong>Expected timing:</strong> within 5 years of starting work with PhD advisor</li>
+    <li>Document: max 15 single-spaced (or 30 double-spaced) pages, same structure as quals proposal</li>
+    <li>Submit to committee <strong>at least 2 weeks</strong> before the proposal presentation</li>
+    <li>Presentation: 2 hours scheduled, 30&ndash;45 minute talk, publicly announced 2 weeks in advance</li>
+    <li>Once accepted, the proposal is <strong>binding for the committee</strong> (not for the student)</li>
+  </ul>
+
+  <h3>PhD Defense</h3>
+  <a class="ref" href="uvacs_gradhandbook_spring2025.pdf#page=20" target="_blank">Handbook p.20&ndash;21, &sect;3.10</a>
+  <ul>
+    <li>Publicly announced 2 weeks in advance</li>
+    <li>At least 2 hours: presentation (max 45 min) + Q&amp;A + closed deliberation + outcome announcement</li>
+    <li>Dissertation submitted to committee at least 2 weeks before defense</li>
+    <li>Submit to LIBRA and complete Survey of Earned Doctorates</li>
+  </ul>
+</section>
+
+<!-- ============ SECTION 9: CONTACTS ============ -->
+<section id="contacts">
+  <h2>9. Key Contacts</h2>
+  <a class="ref" href="uvacs_gradhandbook_spring2025.pdf#page=6" target="_blank">Handbook p.6, &sect;1.3</a>
+
+  <table>
+    <tr><th>Role</th><th>Name</th><th>Contact</th></tr>
+    <tr><td>PhD Graduate Program Director (PGPD)</td><td>Prof. Felix Lin</td><td>xl6yq@virginia.edu</td></tr>
+    <tr><td>Ombudsperson</td><td>Prof. David Evans</td><td>evans@virginia.edu, Rice 507</td></tr>
+    <tr><td>Ombudsperson</td><td>Prof. Nada Basit</td><td>basit@virginia.edu, Rice 405</td></tr>
+    <tr><td>Graduate Coordinator</td><td>Jai Maupin</td><td>jm3xe@virginia.edu</td></tr>
+    <tr><td>Graduate Coordinator</td><td>Marion Hight</td><td>qnx5re@virginia.edu</td></tr>
+    <tr><td>CS Department Chair</td><td>Prof. Sandhya Dwarkadas</td><td>bay7xc@virginia.edu, Rice 521</td></tr>
+    <tr><td>Chair of Grad Admissions</td><td>Prof. Matt Dwyer</td><td>md3cn@virginia.edu, Rice 424</td></tr>
+    <tr><td>SEAS Director of Grad Programs</td><td>Dr. Amy Clobes</td><td>amc5hu@virginia.edu, Thornton A109</td></tr>
+  </table>
+</section>
+
+<!-- ============ SECTION 10: SOURCES ============ -->
+<section id="sources">
+  <h2>10. Sources &amp; References</h2>
+
+  <h3>Local Document (included in this folder)</h3>
+  <table>
+    <tr><th>Document</th><th>Link</th></tr>
+    <tr>
+      <td>UVA CS Graduate Student Handbook (Spring 2025, PDF, 31 pages)</td>
+      <td><a href="uvacs_gradhandbook_spring2025.pdf" target="_blank">uvacs_gradhandbook_spring2025.pdf</a></td>
+    </tr>
+  </table>
+
+  <h3>Online Sources</h3>
+  <table>
+    <tr><th>Resource</th><th>URL</th></tr>
+    <tr>
+      <td>UVA CS Grad Handbook (GitHub, latest)</td>
+      <td><a href="https://github.com/fxlin/uvacs-gradhandbook-publish/blob/main/uvacs_gradhandbook-current.pdf" target="_blank">github.com/fxlin/uvacs-gradhandbook-publish</a></td>
+    </tr>
+    <tr>
+      <td>UVA Graduate Record &ndash; CS PhD Program</td>
+      <td><a href="https://records.ureg.virginia.edu/preview_program.php?catoid=68&poid=10569" target="_blank">records.ureg.virginia.edu (CS PhD)</a></td>
+    </tr>
+    <tr>
+      <td>UVA SEAS PhD Academic Requirements</td>
+      <td><a href="https://engineering.virginia.edu/graduate-study/current-graduate-students/academic-planning/academic-requirements-phd-students" target="_blank">engineering.virginia.edu (PhD Academic Req)</a></td>
+    </tr>
+    <tr>
+      <td>UVA CS PhD Program Page</td>
+      <td><a href="https://engineering.virginia.edu/department/computer-science/academics/graduate-programs/phd-computer-science" target="_blank">engineering.virginia.edu (CS PhD)</a></td>
+    </tr>
+    <tr>
+      <td>UVA CS Grad Student Info</td>
+      <td><a href="https://engineering.virginia.edu/department/computer-science/academics/graduate-programs/current-graduate-students/cs-grad-student-info" target="_blank">engineering.virginia.edu (Grad Student Info)</a></td>
+    </tr>
+    <tr>
+      <td>UVA PhD Qualifying Exam Forms (DocuSign)</td>
+      <td><a href="https://engineering.virginia.edu/phd-qualifying-exam-forms" target="_blank">engineering.virginia.edu (Qual Exam Forms)</a></td>
+    </tr>
+    <tr>
+      <td>UVA CS Student Presentations (Past Quals)</td>
+      <td><a href="https://engineering.virginia.edu/department/computer-science/student-presentations" target="_blank">engineering.virginia.edu (Student Presentations)</a></td>
+    </tr>
+  </table>
+
+  <h3>Page References into the Handbook PDF</h3>
+  <p style="font-size:0.9em; color:#666;">
+    Click any <span class="ref" style="cursor:default;">Handbook p.X</span> badge throughout this report to open the PDF at the referenced page.
+    The PDF viewer must support <code>#page=N</code> fragment identifiers (most modern browsers do).
+  </p>
+  <table>
+    <tr><th>Topic</th><th>Handbook Section</th><th>Page</th></tr>
+    <tr><td>PhD Degree Overview</td><td>&sect;3</td><td><a href="uvacs_gradhandbook_spring2025.pdf#page=9" target="_blank">9</a></td></tr>
+    <tr><td>Coursework</td><td>&sect;3.2</td><td><a href="uvacs_gradhandbook_spring2025.pdf#page=10" target="_blank">10</a></td></tr>
+    <tr><td>Transfer Credit</td><td>&sect;3.3</td><td><a href="uvacs_gradhandbook_spring2025.pdf#page=10" target="_blank">10</a></td></tr>
+    <tr><td>Student Assessment</td><td>&sect;3.4</td><td><a href="uvacs_gradhandbook_spring2025.pdf#page=10" target="_blank">10&ndash;11</a></td></tr>
+    <tr><td>First-Year Rotation Program</td><td>&sect;3.5</td><td><a href="uvacs_gradhandbook_spring2025.pdf#page=12" target="_blank">12&ndash;13</a></td></tr>
+    <tr><td>Qualifying Examination (overview)</td><td>&sect;3.6</td><td><a href="uvacs_gradhandbook_spring2025.pdf#page=13" target="_blank">13&ndash;14</a></td></tr>
+    <tr><td>Qual Exam Committee</td><td>&sect;3.6.1</td><td><a href="uvacs_gradhandbook_spring2025.pdf#page=14" target="_blank">14</a></td></tr>
+    <tr><td>Breadth Requirement</td><td>&sect;3.6.2</td><td><a href="uvacs_gradhandbook_spring2025.pdf#page=15" target="_blank">15</a></td></tr>
+    <tr><td>Depth Requirement</td><td>&sect;3.6.3</td><td><a href="uvacs_gradhandbook_spring2025.pdf#page=15" target="_blank">15&ndash;18</a></td></tr>
+    <tr><td>Depth Proposal (Phase 1)</td><td>&sect;3.6.3.1</td><td><a href="uvacs_gradhandbook_spring2025.pdf#page=15" target="_blank">15&ndash;17</a></td></tr>
+    <tr><td>Depth Presentation (Phase 2)</td><td>&sect;3.6.3.2</td><td><a href="uvacs_gradhandbook_spring2025.pdf#page=17" target="_blank">17&ndash;18</a></td></tr>
+    <tr><td>Qual Exam Outcomes</td><td>&sect;3.6.4</td><td><a href="uvacs_gradhandbook_spring2025.pdf#page=18" target="_blank">18</a></td></tr>
+    <tr><td>Doctoral Committee</td><td>&sect;3.7</td><td><a href="uvacs_gradhandbook_spring2025.pdf#page=18" target="_blank">18</a></td></tr>
+    <tr><td>PhD Proposal</td><td>&sect;3.8</td><td><a href="uvacs_gradhandbook_spring2025.pdf#page=18" target="_blank">18&ndash;20</a></td></tr>
+    <tr><td>PhD Defense</td><td>&sect;3.10</td><td><a href="uvacs_gradhandbook_spring2025.pdf#page=20" target="_blank">20&ndash;21</a></td></tr>
+    <tr><td>Typical Timeline</td><td>&sect;3.11</td><td><a href="uvacs_gradhandbook_spring2025.pdf#page=21" target="_blank">21&ndash;22</a></td></tr>
+    <tr><td>Funding (Fellowship, GRA, GTA)</td><td>&sect;3.12</td><td><a href="uvacs_gradhandbook_spring2025.pdf#page=23" target="_blank">23&ndash;24</a></td></tr>
+    <tr><td>Program Termination Policy</td><td>Appendix C</td><td><a href="uvacs_gradhandbook_spring2025.pdf#page=29" target="_blank">29&ndash;31</a></td></tr>
+  </table>
+</section>
+
+<footer>
+  <p>
+    Report compiled on January 30, 2026. All information sourced from the
+    <a href="uvacs_gradhandbook_spring2025.pdf" target="_blank">UVA CS Graduate Student Handbook (Spring 2025)</a>
+    and the <a href="https://records.ureg.virginia.edu/preview_program.php?catoid=68&poid=10569" target="_blank">UVA Graduate Record</a>.
+  </p>
+  <p>This folder is self-contained. Both this HTML file and the referenced PDF are included.</p>
+</footer>
+
+</body>
+</html>
